@@ -2,5 +2,5 @@
 
 Use these rules when presenting a task plan.
 
-- Keep plans extremely concise; fragments are acceptable.
+- Include only execution steps, validation, assumptions that affect execution, and unresolved decisions; sentence fragments are acceptable.
 - End with `Unresolved questions:` when unresolved questions remain.

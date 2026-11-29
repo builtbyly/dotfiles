@@ -19,6 +19,7 @@ This repository tracks configuration and reusable agent instructions for:
 - `planning.md` — task-plan conventions
 - `prose-style.md` — general prose conventions
 - `quantitative-writing.md` — measurements, comparisons, and statistical findings
+- `refactoring.md` — behavior-preserving simplification and scope control
 - `scripting.md` — script language selection
 - `stacked-pull-requests.md` — review-safe stacked pull-request workflow
 - `technical-writing.md` — technical-documentation conventions

@@ -1,6 +1,6 @@
 ---
 type: canonical
-version: 8
+version: 9
 ---
 
 # Agent Instructions
@@ -17,6 +17,7 @@ Keep changes unstaged unless explicitly asked to stage or commit them.
 - **Jira or Confluence operations:** read [Atlassian workflow](docs/agent-guidelines/atlassian-workflow.md).
 - **AI attribution, disclosure, or DCO signoff:** read [AI attribution and signoff](docs/agent-guidelines/ai-attribution.md).
 - **Changing or reviewing code:** read [Changes and review](docs/agent-guidelines/changes-and-review.md).
+- **Refactoring code:** read [Refactoring](docs/agent-guidelines/refactoring.md) and [Changes and review](docs/agent-guidelines/changes-and-review.md).
 - **Diagnosing a bug or performance regression:** read [Debugging](docs/agent-guidelines/debugging.md).
 - **Using terminal tools for search, discovery, or transformation:** read [Command-line tooling](docs/agent-guidelines/tooling.md).
 - **Writing scripts:** read [Scripting](docs/agent-guidelines/scripting.md).

@@ -29,8 +29,10 @@
 
 ## Escape Hatch
 
-*"Break any of these rules sooner than say anything outright barbarous."* — George Orwell, "Politics and the English Language" (1946), Rule 6. Most rules are defaults to apply with judgment. Depart when the sentence reads better for it, not to vary the pattern. A few are firm (do not invent citations, evidence, or numbers; no placeholders in finished text). Judge a draft by its overall pattern: one that obeys every default in every sentence reads as machine-made.
+*"Break any of these rules sooner than say anything outright barbarous."* — George Orwell, "Politics and the English Language" (1946), Rule 6.
 
-## Sources
+Treat these rules as defaults except the prohibitions against fabricated citations, evidence, or numbers and placeholders in finished text. Depart from a default only when following it would reduce clarity or produce unnatural repetition.
 
-These guidelines draw from Strunk and White, Orwell, Pinker, and Gopen and Swan.
+## Influences
+
+These guidelines draw on Strunk and White’s *The Elements of Style*, George Orwell’s “Politics and the English Language,” Steven Pinker’s *The Sense of Style*, and George Gopen and Judith Swan’s “The Science of Scientific Writing.”
