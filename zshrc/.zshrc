@@ -185,6 +185,16 @@ gdf() {
   git diff "$1" | diff-so-fancy
 }
 
+
+# ==========================================
+# GIT CONFIG
+# ==========================================
+
+alias gcfg='git config --list --show-origin'        # every setting, with the file it comes from
+alias gcfgg='git config --global --list'            # global settings only
+alias gcfgl='git config --local --list'             # this repo's settings only
+gcfgget() { git config --show-origin --get-all "$1"; }   # one key, every value: gcfgget pager.log
+
 alias l='eza -la --classify'
 alias lt='eza -l --tree --only-dirs --level 2 --classify'
 alias lg='eza -la --git --git-ignore'
