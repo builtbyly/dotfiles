@@ -29,4 +29,4 @@ When asked to create or modify a pull-request stack, read [Stacked pull requests
 
 ## Preventing Repeated Mistakes
 
-When asked to undo an AI-written change, determine whether its cause is already addressed by `AGENTS.md`. If the mistake is likely to recur and no existing instruction covers it, suggest a preventive `AGENTS.md` change. Obtain permission before editing the instructions.
+When asked to undo an AI-written change, check whether existing guidance or guardrails already address its cause. If the mistake is likely to recur, propose the [smallest effective prevention](changes-and-review.md#prevent-recurring-mistakes). Obtain permission before editing the instructions.
