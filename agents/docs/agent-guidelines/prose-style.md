@@ -6,7 +6,7 @@
 - **RULE-03 Concrete language**: Prefer concrete, specific terms over abstract category words like "factors" or "aspects".
 - **RULE-04 Needless words**: Cut filler phrases like "in order to", "due to the fact that", "may potentially", "it is worth noting", "crucial next step", and "here is a breakdown". Cut sentences that announce, restate the method, or repeat a finding. An abstract goes from the problem and its challenge to the approach and findings, and a conclusion stays short.
 - **RULE-05 Dying metaphors**: Delete clichés like "pushes the boundaries", "paradigm shift", or "state of the art".
-- **RULE-06 Plain English**: Prefer "use" over "leverage", "method" over "methodology", "feature" over "functionality".
+- **RULE-06 Plain English**: Use the simplest wording that preserves the meaning. Choose verbs that say what happens, and keep precise technical terms when a simpler substitute would lose information. Prefer "use" over "leverage", "method" over "methodology", and "feature" over "functionality".
 - **RULE-07 Positive form**: Prefer "trivial" to "not important", "forgot" to "did not remember"; do not stage "X, not Y" antithesis ("not just X, but Y") for emphasis.
 - **RULE-08 Claim calibration**: Calibrate verbs to evidence; do not write "proves" when the evidence is "suggests"; keep qualifiers that change the claim, and cut caveat tails that add nothing.
 - **RULE-09 Parallel structure**: Express coordinate ideas in the same grammatical form.

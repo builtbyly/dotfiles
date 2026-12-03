@@ -1,6 +1,6 @@
 # Stacked Pull Requests
 
-Use these rules after a pull-request stack has been requested.
+Read this guide when evaluating whether to propose a pull-request stack. Apply the operational rules below only after the user requests a stack.
 
 ## Authorization
 

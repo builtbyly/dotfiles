@@ -12,13 +12,13 @@ Before creating a worktree, propose the worktree directory and branch names, the
 
 ## Commits
 
-Use short, single-sentence Conventional Commit messages.
+Use a short, single-sentence Conventional Commit subject. Add any applicable trailers separately; see [AI attribution and signoff](ai-attribution.md).
 
 ## Pushing
 
 When asked to commit and push:
 
-1. If currently on the main branch, create a feature branch before pushing.
+1. If currently on the main branch, propose a feature branch and wait for explicit approval before creating it. A request to commit and push does not authorize branch creation.
 2. Rebase onto the main branch unless the user requests another base or strategy.
 3. Inspect the commit history after rebasing.
 4. Squash `wip` and `fixup` commits into the most logical commit before pushing.
@@ -29,4 +29,4 @@ When asked to create or modify a pull-request stack, read [Stacked pull requests
 
 ## Preventing Repeated Mistakes
 
-When asked to undo an AI-written change, determine whether its cause is already addressed by `AGENTS.md`. If the mistake is not obvious and no existing instruction covers it, suggest a preventive `AGENTS.md` change. Obtain permission before editing the instructions.
+When asked to undo an AI-written change, determine whether its cause is already addressed by `AGENTS.md`. If the mistake is likely to recur and no existing instruction covers it, suggest a preventive `AGENTS.md` change. Obtain permission before editing the instructions.
