@@ -143,6 +143,7 @@ alias gr='rg'
 alias sgr='ast-grep'
 
 alias gn='git --no-pager'
+alias gp='git -c core.pager=less'
 alias gs='git status'
 alias gapf='git add --all && git commit --amend --no-edit && git push origin "$(git_current_branch)" --force-with-lease --force-if-includes'
 alias gaaa='git add --all && git commit --amend --no-edit'
