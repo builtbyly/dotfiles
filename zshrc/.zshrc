@@ -186,6 +186,15 @@ gdf() {
   git diff "$1" | diff-so-fancy
 }
 
+# Pick branches on GitHub (origin) and delete them. Never lists main.
+gprune() {
+  git ls-remote --heads origin \
+    | awk '{ sub("refs/heads/", "", $2); print $2 }' \
+    | grep -vx main \
+    | fzf --multi --prompt="delete> " \
+    | xargs git push origin --delete \
+  && git fetch --prune
+}
 
 # ==========================================
 # GIT CONFIG
