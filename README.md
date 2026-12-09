@@ -1,10 +1,6 @@
 # dotfiles
 
-This repository tracks configuration and reusable agent instructions for:
-
-- `agents/`
-- `nvim/`
-- `zshrc/`
+This repository tracks my local configuration, reusable coding-agent instructions, and scripts for my development workflow.
 
 ## Agent instructions
 
