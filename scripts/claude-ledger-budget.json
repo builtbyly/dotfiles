@@ -1,0 +1,5 @@
+{
+  "_comment": "Budget periods are weekly. Use periodStartWeekday to choose the local-midnight reset day (0 = Sunday, 1 = Monday). --days controls the rolling report window, not the budget period. Set budgetUSD to the weekly amount in USD, or leave it null to show spend without budget usage or pace.",
+  "budgetUSD": null,
+  "periodStartWeekday": 1
+}

@@ -3,7 +3,9 @@
 #
 # Left:  <dir (bold 252)> <git-branch (245)>
 # Right: <model (250)> <ctx bar+% (teal 73; 178 >=60%; 160 >=85%)> <tokens (245)>
-#        <cost (245)> <delta (dim teal 66)> <rate-limits (245; 178 >=70%; 160 >=90%)>
+#        <cost (245)> <delta (dim teal 66)> <period spend + pace (245; 178 pace >=1.0; 160 >=1.2;
+#        240 when the summary is over 30 minutes old)>
+#        <rate-limits (245; 178 >=70%; 160 >=90%)>
 # Separator: 240
 #
 # Color references (256-colour):
@@ -119,6 +121,69 @@ if [ -n "$cost" ]; then
     tiny) cost_seg="$cost_seg $(printf "\033[38;5;66m(+<\$0.01)\033[0m")" ;;
   esac
   right="$right ${cost_seg}"
+fi
+
+# Period spend and pace from the ledger's cached summary. The ledger takes seconds, so it
+# refreshes in the background at most every 5 minutes and this line shows the last summary.
+ledger_script="${CLAUDE_LEDGER_SCRIPT:-$HOME/dev/dotfiles/scripts/claude-ledger.mjs}"
+ledger_dir="${CLAUDE_LEDGER_CACHE:-$HOME/.cache/claude-ledger}"
+ledger_file="$ledger_dir/period.json"
+if [ -f "$ledger_script" ] && command -v node > /dev/null 2>&1; then
+  fresh=$( [ -f "$ledger_file" ] && find "$ledger_file" -mmin -5 2>/dev/null)
+  # mkdir acquires the lock atomically, and the lock holds the refresh's PID.
+  # A kill -9, a power loss or a reboot can leave the lock behind, so take it over when its
+  # refresh is gone or when it is older than 10 minutes (a refresh takes seconds). Two prompts
+  # can take over at once and refresh twice; each writes the summary atomically, so that is safe.
+  lock="$ledger_dir/refresh.lock"
+  if [ -z "$fresh" ] && mkdir -p "$ledger_dir" 2>/dev/null; then
+    if ! mkdir "$lock" 2>/dev/null; then
+      holder=$(cat "$lock/pid" 2>/dev/null)
+      if { [ -n "$holder" ] && ! kill -0 "$holder" 2>/dev/null; } || [ -n "$(find "$lock" -maxdepth 0 -mmin +10 2>/dev/null)" ]; then
+        rm -rf "$lock"
+        mkdir "$lock" 2>/dev/null || lock=""
+      else
+        lock=""
+      fi
+    fi
+    if [ -n "$lock" ]; then
+      (
+        trap 'rm -rf "$lock"' EXIT
+        trap 'exit 1' HUP INT TERM
+        # Another invocation may have refreshed the cache before we acquired the lock.
+        fresh=$( [ -f "$ledger_file" ] && find "$ledger_file" -mmin -5 2>/dev/null)
+        if [ -z "$fresh" ]; then
+          node "$ledger_script" --period --summary "$ledger_file"
+        fi
+      ) < /dev/null > /dev/null 2>&1 &
+      echo $! > "$lock/pid" 2>/dev/null # fails harmlessly if the refresh already finished
+    fi
+  fi
+fi
+if [ -f "$ledger_file" ]; then
+  summary=$(cat "$ledger_file" 2>/dev/null)
+  spent=$(printf '%s' "$summary" | jq -r '.spent // empty' 2>/dev/null)
+  used_b=$(printf '%s' "$summary" | jq -r '.used // empty' 2>/dev/null)
+  pace=$(printf '%s' "$summary" | jq -r '.pace // empty' 2>/dev/null)
+  if [ -n "$spent" ]; then
+    pcolor=245
+    if [ -n "$pace" ]; then
+      pcolor=$(awk -v p="$pace" 'BEGIN{ if (p>=1.2) print 160; else if (p>=1.0) print 178; else print 245 }')
+    fi
+    period_seg=$(printf "wk \$%.0f" "$spent")
+    if [ "$(printf '%s' "$summary" | jq -r '.unpricedCalls // -1' 2>/dev/null)" = 0 ]; then
+      [ -n "$used_b" ] && period_seg="$period_seg $(awk -v u="$used_b" 'BEGIN{printf "%.0f%%", u*100}')"
+      [ -n "$pace" ] && period_seg="$period_seg $(awk -v p="$pace" 'BEGIN{printf "pace %.1fx", p}')"
+    else
+      pcolor=178
+      period_seg="$period_seg (incomplete)"
+    fi
+    # A summary this old means refreshes are failing: show the last figures, dimmed and marked.
+    if [ -n "$(find "$ledger_file" -mmin +30 2>/dev/null)" ]; then
+      pcolor=240
+      period_seg="$period_seg (stale)"
+    fi
+    right="$right $(printf "\033[38;5;%sm%s\033[0m" "$pcolor" "$period_seg")"
+  fi
 fi
 
 # Rate limits: 245 default; 178 >=70%; 160 >=90% (each window independent)
