@@ -22,7 +22,7 @@
 - **RULE-D Transitions**: Do not open sentences with additive-only transitions ("Additionally", "Furthermore", "In addition") or a stock pivot such as "That said". Let "Moreover" or "Notably" open at most one sentence in a paragraph. Keep words that mark a contrast, cause, or sequence the text already establishes ("However", "Thus", "First"), and never add a cause just to join sentences.
 - **RULE-F Term consistency**: Once you define a term or abbreviation, keep using it; do not alternate synonyms.
 - **RULE-G Title case**: Use title case for section and subsection headings; articles and short prepositions stay lowercase. A full-sentence bold run-in lead takes sentence case.
-- **RULE-H Citation discipline (critical)**: Support factual claims with verifiable citation or concrete evidence; never fabricate citations.
+- **RULE-H Citation discipline (critical)**: Support factual claims with verifiable citations or concrete evidence.
 - **RULE-I Contractions**: Prefer "it is" / "does not" / "cannot" over "it's" / "doesn't" / "can't" in formal technical prose.
 - **RULE-J Literal mechanisms**: When figurative engineering shorthand obscures the mechanism, replace it with the concrete dependency, failure, evidence, goal, or precondition. Keep established technical terms when they are precise for the intended reader.
 
@@ -30,7 +30,7 @@
 
 *"Break any of these rules sooner than say anything outright barbarous."* — George Orwell, "Politics and the English Language" (1946), Rule 6.
 
-Treat these rules as defaults except the prohibitions against fabricated citations, evidence, or numbers and placeholders in finished text. Depart from a default only when following it would reduce clarity or produce unnatural repetition.
+Treat these rules as defaults, except that factual claims always require support and finished text must not contain placeholders. Depart from a default only when following it would reduce clarity or produce unnatural repetition.
 
 ## Influences
 

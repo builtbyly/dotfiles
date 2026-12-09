@@ -4,6 +4,14 @@ Use these rules when creating or reviewing code, planning large generated change
 
 Do not describe AI-assisted code as approved or ready to merge until a human has reviewed it.
 
+## Scope
+
+Before editing, identify what must change, what must stay untouched, and a runnable completion check when one exists. If the request leaves the outcome or scope unclear, ask one question before editing.
+
+Implement only what was asked. Report extra abstractions, refactors, or features you notice as suggestions.
+
+If an approved plan conflicts with the code or a repository requirement, pause the affected step. Cite the conflict and propose an adjustment for approval before changing the plan.
+
 ## Repository-specific guidance
 
 Apply these files when present:
@@ -14,9 +22,11 @@ Apply these files when present:
 
 ## Review pass
 
-Before declaring a non-trivial code task complete, use a subagent, when available, to review the change for correctness, regressions, missing tests, and violations of applicable repository guidance. Apply the same guidance when reviewing someone else's code.
+Verify the behavior the user asked for with the smallest relevant check. Once a behavior change passes that check, use [Refactoring](refactoring.md) to review the diff for cleanup introduced by the change.
 
-Verify the behavior the user asked for with the smallest relevant check. Once a behavior change passes that check, use [Refactoring](refactoring.md) to review the diff for cleanup introduced by the change. Report the checks actually run, their results, and what remains unverified.
+Before declaring a non-trivial code task complete, use a review subagent when available, even if the diff is small. Check correctness, regressions, missing tests, and violations of applicable repository guidance. Apply the same criteria when reviewing someone else's code. See [Subagents](subagents.md) for model selection.
+
+Report the checks actually run, their results, and what remains unverified.
 
 ## Prevent recurring mistakes
 

@@ -5,8 +5,7 @@ version: 13
 
 # Agent Instructions
 
-
-Keep changes unstaged unless explicitly asked to stage or commit them.
+Keep replies short: lead with the answer, then give only what the user needs to act on. Leave out recaps of diffs and tool output the user can already see. Expand when asked.
 
 ## Task-Specific Guidance
 
@@ -14,24 +13,26 @@ Read a guide when its trigger applies.
 
 ### Session and Planning
 
-- **Context compaction or conversation drift:** [Context management](docs/agent-guidelines/context-management.md).
+- **Finishing a task, a long session, context compaction, or conversation drift:** [Context management](docs/agent-guidelines/context-management.md).
 - **Presenting a task plan:** [Planning](docs/agent-guidelines/planning.md).
+- **Dispatching a subagent:** [Subagents](docs/agent-guidelines/subagents.md).
 
-### Code Changes and Review
-- **Changing or reviewing code:** read [Changes and review](docs/agent-guidelines/changes-and-review.md).
+### Changes and Validation
+
+- **Changing or reviewing code:** [Changes and review](docs/agent-guidelines/changes-and-review.md).
 - **Asked to refactor code:** also read [Refactoring](docs/agent-guidelines/refactoring.md).
-- **Diagnosing a bug or performance regression:** read [Debugging](docs/agent-guidelines/debugging.md).
+- **Diagnosing a bug or performance regression:** [Debugging](docs/agent-guidelines/debugging.md).
 
-### Repository and External Operations
+### Git and External Services
 
-- **Git operations or repository workflow:** [Git workflow](docs/agent-guidelines/git-workflow.md).
+- **Staging, committing, or other Git and repository operations:** [Git workflow](docs/agent-guidelines/git-workflow.md).
 - **Evaluating or working on a pull-request stack:** [Stacked pull requests](docs/agent-guidelines/stacked-pull-requests.md).
 - **Committing AI-assisted work, disclosing AI assistance, or handling DCO:** [AI attribution and signoff](docs/agent-guidelines/ai-attribution.md).
 - **Jira or Confluence operations:** [Atlassian workflow](docs/agent-guidelines/atlassian-workflow.md).
 
 ### Tools and Scripts
 
-- **Using terminal tools for search, discovery, or transformation:** read [Command-line tooling](docs/agent-guidelines/tooling.md).
+- **Using terminal tools, or repeating one operation across many files or items:** read [Command-line tooling](docs/agent-guidelines/tooling.md).
 - **Writing scripts:** read [Scripting](docs/agent-guidelines/scripting.md).
 
 ### Writing and Specifications

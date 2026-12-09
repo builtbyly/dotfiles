@@ -1,16 +1,27 @@
 # Context Management
 
-Use these rules after known context compaction or when conversation drift appears.
+Use these rules when a task finishes, when a session grows long, after known context compaction, or when conversation drift appears.
 
-## After Compaction
+## Session Scope
 
-After the first known compaction, tell the user:
+Keep one task per session.
+
+- When the user asks for work unrelated to the current task, suggest starting it in a fresh session.
+- When a task ends with decisions, open work, or other state needed in a future session, offer a handoff note.
+- When the user says they are stepping away, write the handoff note before they go.
+
+## Long Sessions and Compaction
+
+Recommend a fresh session with a handoff note when either of these happens first:
+
+- the harness reports context above about 200k tokens;
+- the first known compaction.
+
+After the first known compaction, also tell the user:
 
 > Context was compacted. Monitor for drift; be explicit about decisions going forward.
 
-After the second known compaction, recommend starting a fresh session.
-
-Do not infer that compaction occurred when the harness does not expose that information.
+Do not infer context size or compaction when the harness does not expose that information.
 
 ## Conversation Drift
 

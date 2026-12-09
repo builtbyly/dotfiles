@@ -4,6 +4,8 @@ Use these rules for Git operations and repository workflow changes.
 
 ## Explicit Authorization
 
+Keep changes unstaged unless explicitly asked to stage or commit them.
+
 Create branches, commits, pushes, pull requests, issues, and other remote repository changes only when explicitly requested.
 
 ## Worktrees

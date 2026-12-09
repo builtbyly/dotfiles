@@ -3,7 +3,7 @@ type: adapter
 canonical: agents/AGENTS.md
 ---
 
-# Agent instructions
+# Agent Instructions
 
 This dotfiles repository tracks personal configuration and reusable instructions for coding agents.
 

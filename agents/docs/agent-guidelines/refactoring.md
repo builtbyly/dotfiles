@@ -10,6 +10,4 @@ Review the diff for:
 - unnecessary branches, state, conversions, or configuration;
 - comments that compensate for unclear code.
 
-Do not refactor unrelated code without explicit approval.
-
 Preserve observable behavior unless the task explicitly changes it. Run the relevant validation before and after refactoring, then inspect the final diff against the original request.

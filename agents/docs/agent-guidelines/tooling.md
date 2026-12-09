@@ -18,3 +18,11 @@ Use the standard tool when:
 - the standard tool expresses the operation more clearly or safely.
 
 Before relying on a non-standard command in a persistent script, verify that the repository documents it as a dependency.
+
+## Batch Repeated Work
+
+When no single native tool can handle a repeated operation and batching would cut tool calls, use one script that processes the items and prints a short summary. Follow [Scripting](scripting.md) for the language.
+
+## External Services
+
+Prefer a service's CLI over raw API calls or MCP tools that return large payloads: `gh` for GitHub, and `acli` for Jira and Confluence as [Atlassian workflow](atlassian-workflow.md) describes. Filter JSON with `jq` down to the fields the task needs before reading it.
