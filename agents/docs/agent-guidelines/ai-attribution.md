@@ -7,10 +7,10 @@ Use these rules when committing AI-assisted work, handling DCO checks, or descri
 
 Agents must not add a `Signed-off-by` trailer. A signoff is a human attestation and must be added through explicit human action.
 
-If a requested pull request fails a DCO check:
+When a commit needs a DCO signoff, tell the human to review the code. Then:
 
-1. Tell the human to review the code.
-2. Explain how they can add the signoff themselves, for example with `git commit --amend --signoff`.
+- **Unshared commit outside a published stack:** explain how the human can add the signoff, for example with `git commit --amend --signoff` for the latest commit.
+- **Shared commit or [published stack](stacked-pull-requests.md#published-stacks):** ask the human to coordinate a DCO remedy with the maintainers before rewriting history.
 
 ## AI disclosure
 

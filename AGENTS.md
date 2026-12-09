@@ -7,4 +7,4 @@ canonical: agents/AGENTS.md
 
 This dotfiles repository tracks personal configuration and reusable instructions for coding agents.
 
-Before any task, read the [canonical agent instructions](agents/AGENTS.md), then load only the guides whose triggers apply.
+Read the [shared agent instructions and task-specific guide index](agents/AGENTS.md) before starting.

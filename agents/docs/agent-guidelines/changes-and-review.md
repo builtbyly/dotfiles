@@ -16,7 +16,7 @@ Apply these files when present:
 
 Before declaring a non-trivial code task complete, use a subagent, when available, to review the change for correctness, regressions, missing tests, and violations of applicable repository guidance. Apply the same guidance when reviewing someone else's code.
 
-Verify the behavior the user asked for with the smallest relevant check, and report material gaps in what it covers.
+Verify the behavior the user asked for with the smallest relevant check. Once a behavior change passes that check, use [Refactoring](refactoring.md) to review the diff for cleanup introduced by the change. Report the checks actually run, their results, and what remains unverified.
 
 ## Prevent recurring mistakes
 

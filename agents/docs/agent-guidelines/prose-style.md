@@ -4,7 +4,7 @@
 - **RULE-01 Curse of knowledge**: Name your intended reader; do not assume they share your tacit knowledge.
 - **RULE-02 Passive voice**: Prefer active voice when the agent is known and worth naming.
 - **RULE-03 Concrete language**: Prefer concrete, specific terms over abstract category words like "factors" or "aspects".
-- **RULE-04 Needless words**: Cut filler phrases like "in order to", "due to the fact that", "may potentially", "it is worth noting", "crucial next step", and "here is a breakdown". Cut sentences that announce, restate the method, or repeat a finding. An abstract goes from the problem and its challenge to the approach and findings, and a conclusion stays short.
+- **RULE-04 Needless words**: Cut filler phrases like "in order to", "due to the fact that", "may potentially", "it is worth noting", "crucial next step", and "here is a breakdown". Cut sentences that announce, restate the method, or repeat a finding, including paragraph closers that only restate the point. An abstract goes from the problem and its challenge to the approach and findings, and a conclusion stays short.
 - **RULE-05 Dying metaphors**: Delete clichés like "pushes the boundaries", "paradigm shift", or "state of the art".
 - **RULE-06 Plain English**: Use the simplest wording that preserves the meaning. Choose verbs that say what happens, and keep precise technical terms when a simpler substitute would lose information. Prefer "use" over "leverage", "method" over "methodology", and "feature" over "functionality".
 - **RULE-07 Positive form**: Prefer "trivial" to "not important", "forgot" to "did not remember"; do not stage "X, not Y" antithesis ("not just X, but Y") for emphasis.
@@ -20,7 +20,6 @@
 - **RULE-B Dash overuse**: Do not use em or en dashes as casual sentence punctuation; prefer commas, colons, parentheses, or a new sentence; keep semicolons rare.
 - **RULE-C Same-starts**: Do not open two or more consecutive sentences with the same word.
 - **RULE-D Transitions**: Do not open sentences with additive-only transitions ("Additionally", "Furthermore", "In addition") or a stock pivot such as "That said". Let "Moreover" or "Notably" open at most one sentence in a paragraph. Keep words that mark a contrast, cause, or sequence the text already establishes ("However", "Thus", "First"), and never add a cause just to join sentences.
-- **RULE-E Summary closers**: Do not end every paragraph with a sentence that restates its point.
 - **RULE-F Term consistency**: Once you define a term or abbreviation, keep using it; do not alternate synonyms.
 - **RULE-G Title case**: Use title case for section and subsection headings; articles and short prepositions stay lowercase. A full-sentence bold run-in lead takes sentence case.
 - **RULE-H Citation discipline (critical)**: Support factual claims with verifiable citation or concrete evidence; never fabricate citations.

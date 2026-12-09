@@ -1,13 +1,14 @@
 # Refactoring
 
-After a behavior-changing implementation passes focused validation, review the diff for:
+Use this checklist for a requested refactor or after a behavior change passes focused validation. In the latter case, fix only issues introduced by the current change; report unrelated cleanup separately.
+
+Review the diff for:
 
 - duplicated logic introduced by the change;
 - abstractions that have only one use and do not hide meaningful complexity;
 - names that obscure domain intent;
 - unnecessary branches, state, conversions, or configuration;
-- comments that compensate for unclear code;
-- changes outside the requested scope.
+- comments that compensate for unclear code.
 
 Do not refactor unrelated code without explicit approval.
 

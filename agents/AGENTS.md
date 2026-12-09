@@ -1,6 +1,6 @@
 ---
 type: canonical
-version: 11
+version: 13
 ---
 
 # Agent Instructions
@@ -19,7 +19,7 @@ Read a guide when its trigger applies.
 
 ### Code Changes and Review
 - **Changing or reviewing code:** read [Changes and review](docs/agent-guidelines/changes-and-review.md).
-- **Refactoring code:** read [Refactoring](docs/agent-guidelines/refactoring.md) and [Changes and review](docs/agent-guidelines/changes-and-review.md).
+- **Asked to refactor code:** also read [Refactoring](docs/agent-guidelines/refactoring.md).
 - **Diagnosing a bug or performance regression:** read [Debugging](docs/agent-guidelines/debugging.md).
 
 ### Repository and External Operations
