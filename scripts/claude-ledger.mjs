@@ -5,6 +5,7 @@
 //   node scripts/claude-ledger.mjs [--days 7] [--since 2026-12-01] [--budget 300] [--csv out.csv] [--top 10]
 //   node scripts/claude-ledger.mjs --period [--summary file.json]
 //
+// --top N limits the rows of both the cold-resume table and the top-sessions table (default 10).
 // --period reports the current budget period from claude-ledger-budget.json. With --summary it writes
 // only a small JSON summary for the status line, and prints nothing.
 
@@ -121,7 +122,9 @@ function readTranscript({ file, kind }, minTs) {
   out.forEach((r, i) => {
     r.callIndex = i + 1;
     r.gapMin = i ? (r.ts - out[i - 1].ts) / 60e3 : 0;
-    r.cold = i > 0 && r.cacheRead === 0 && r.cacheWrite5m + r.cacheWrite1h > 0;
+    // A resumed call rarely reads zero: the system prompt and tool definitions are shared with other
+    // sessions and often stay cached. Writing more than it reads means the conversation was rewritten.
+    r.cold = i > 0 && r.cacheWrite5m + r.cacheWrite1h > r.cacheRead;
     r.title = title;
   });
   return out.filter((r) => r.ts >= minTs);
@@ -201,31 +204,57 @@ function report(rows) {
   breakdown('Subagents by role and model', subs, (r) => `${r.agentType || '(general)'} on ${r.model}`, total);
   breakdown('By ticket', rows.filter((r) => r.ticket), (r) => r.ticket, total);
 
-  habits(rows, total);
-  topSessions(rows, Number(args.top ?? 10));
+  const top = Number(args.top ?? 10);
+  const resumes = rows.filter((r) => r.kind === 'main' && r.cold && r.gapMin > 60);
+  habits(rows, total, resumes);
+  coldResumeSessions(resumes, top);
+  topSessions(rows, top);
 
   const unpriced = [...new Set(rows.filter((r) => !r.priced).map((r) => r.model))];
   if (unpriced.length) out(`\nUnpriced models (add them to claude-ledger-rates.json): ${unpriced.join(', ')}`);
 }
 
-function habits(rows, total) {
+function habits(rows, total, resumes) {
   const subs = rows.filter((r) => r.kind === 'subagent');
   const subOpus = subs.filter((r) => r.model.includes('opus'));
-  const mainRows = rows.filter((r) => r.kind === 'main');
-  const resumes = mainRows.filter((r) => r.cold && r.gapMin > 60);
-  const worst = resumes.reduce((a, r) => (r.cost > (a?.cost ?? 0) ? r : a), null);
   const deep = rows.filter((r) => r.callIndex > DEEP_CALL);
   const bigSessions = new Set(rows.filter((r) => r.context > BIG_CONTEXT).map((r) => r.session));
   const output = sum(rows, 'output');
 
   section('Habit signals', [
     ['Subagent spend on Opus', usd(sum(subOpus, 'cost')), `${pct(sum(subOpus, 'cost') / (sum(subs, 'cost') || 1))} of subagent spend`, 'name the model or role on every dispatch'],
-    ['Resumes after >1h idle', usd(sum(resumes, 'cost')), `${resumes.length} times, worst ${worst ? usd(worst.cost) : '-'}`, 'handoff note, then close the session'],
+    ['Cold resumes after a >1h gap', `${usd(sum(resumes, 'costWrite'))} cache writes`, `${usd(sum(resumes, 'cost'))} total (${resumes.length} calls)`, 'start fresh if the history is no longer needed'],
     [`Spend after call ${DEEP_CALL}`, usd(sum(deep, 'cost')), pct(sum(deep, 'cost') / total), 'one task per session'],
     ['Sessions over 200k context', String(bigSessions.size), '', 'fresh session with a handoff'],
     ['Cache writes', usd(sum(rows, 'costWrite')), pct(sum(rows, 'costWrite') / total), 'high share: something keeps resetting the cache'],
     ['Thinking share of output', '', pct(sum(rows, 'thinking') / (output || 1)), 'lower effort for chores'],
   ]);
+}
+
+function coldResumeSessions(resumes, n) {
+  if (!resumes.length) return;
+  const list = [...group(resumes, (r) => r.session).values()]
+    .map((calls) => ({ calls, pricedCalls: calls.filter((r) => r.priced), cacheWrites: sum(calls, 'costWrite') }))
+    .filter(({ pricedCalls }) => pricedCalls.length)
+    .sort((a, b) => b.cacheWrites - a.cacheWrites)
+    .slice(0, n)
+    .map(({ calls, pricedCalls, cacheWrites }) => {
+      const first = calls[0];
+      const peak = calls.reduce((max, r) => Math.max(max, r.context), 0);
+      const label = first.title || first.branch;
+      const id = first.session ?? '(unknown session)';
+      const session = label && first.session ? `${label.slice(0, 48)} (${id.slice(0, 8)})` : label || id;
+      return [usd(cacheWrites), usd(sum(pricedCalls, 'cost')), calls.length, pricedCalls.length, peak.toLocaleString('en-US'), first.project, session];
+    });
+  if (list.length) {
+    section('Cold-resume sessions by priced cache-write spend', [
+      ['Cache writes', 'Total call cost', 'Resumes', 'Priced', 'Peak context (tokens)', 'Project', 'Session'],
+      ...list,
+    ]);
+  }
+  const unpriced = resumes.filter((r) => !r.priced).length;
+  if (unpriced) out(`Cold-resume costs exclude unpriced calls (${unpriced}). Sessions with no priced resumes are not ranked.`);
+  out('The gap is measured between recorded calls. Cache-write spend is not estimated savings from starting fresh.');
 }
 
 function topSessions(rows, n) {
