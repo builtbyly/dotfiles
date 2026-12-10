@@ -32,7 +32,7 @@ Read a guide when its trigger applies.
 
 ### Tools and Scripts
 
-- **Using terminal tools, or repeating one operation across many files or items:** read [Command-line tooling](docs/agent-guidelines/tooling.md).
+- **Using terminal tools, searching or rewriting code by its syntax, or repeating one operation across many files or items:** read [Command-line tooling](docs/agent-guidelines/tooling.md).
 - **Writing scripts:** read [Scripting](docs/agent-guidelines/scripting.md).
 
 ### Writing and Specifications
