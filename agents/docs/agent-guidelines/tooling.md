@@ -36,4 +36,4 @@ When no single native tool can handle a repeated operation and batching would cu
 
 ## External Services
 
-Prefer a service's CLI over raw API calls or MCP tools that return large payloads: `gh` for GitHub, and `acli` for Jira and Confluence as [Atlassian workflow](atlassian-workflow.md) describes. Filter JSON with `jq` down to the fields the task needs before reading it.
+Prefer a service's CLI over raw API calls or MCP tools that return large payloads: `gh` for GitHub, and `twg` for Jira and Confluence as [Atlassian workflow](atlassian-workflow.md) describes. Filter JSON with `jq` down to the fields the task needs before reading it.
