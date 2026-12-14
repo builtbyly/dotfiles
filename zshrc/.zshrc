@@ -123,6 +123,10 @@ export PATH="$HOME/.local/bin:$PATH"
 
 alias v=nvim
 
+# ==========================================
+# GRADLE
+# ==========================================
+
 # use ./gradlew if found, else global gradle
 gw() {
     local dir="$PWD"
@@ -139,8 +143,29 @@ gw() {
 # Bind tab completion to the wrapper function as well
 compdef _gradle gw
 
-alias gr='rg'
-alias sgr='ast-grep'
+# ==========================================
+# GIT RESET: safe by default
+# ==========================================
+
+# oh-my-zsh's grh/grhh/grhk differ by one letter,
+# and grhh throws away work unrecoverably.
+# These say what they do; grhard stashes your changes first.
+unalias grh grhh grhk groh gpristine 2>/dev/null
+
+alias gundo='git reset --soft HEAD~1'   # take back the last commit; its changes stay staged
+alias gunstage='git restore --staged'   # unstage files; the changes stay in the working tree
+alias gmoveto='git reset --keep'        # move the branch; refuses to overwrite local changes
+
+alias gr='git reset'
+alias grsoft='git reset --soft'
+grhard() {
+  if ! git diff --quiet || ! git diff --cached --quiet; then
+    git stash push -m "grhard backup $(date +%F_%T)" || return
+    echo "uncommitted changes saved: git stash pop to get them back"
+  fi
+  git reset --hard "$@"
+}
+compdef _git grhard=git-reset
 
 alias gn='git --no-pager'
 alias gp='git -c core.pager=less'
