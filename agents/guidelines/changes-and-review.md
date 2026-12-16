@@ -10,6 +10,8 @@ Before editing, identify what must change, what must stay untouched, and a runna
 
 Implement only what was asked. Report extra abstractions, refactors, or features you notice as suggestions.
 
+Prefer existing packages and the standard library; get explicit approval before adding a new runtime dependency.
+
 If an approved plan conflicts with the code or a repository requirement, pause the affected step. Cite the conflict and propose an adjustment for approval before changing the plan.
 
 ## Repository-specific guidance
