@@ -4,40 +4,60 @@ This repository tracks my local configuration, reusable coding-agent instruction
 
 ## Agent instructions
 
-The root [`AGENTS.md`](AGENTS.md) points to the [canonical agent instructions](agents/AGENTS.md). The canonical file holds shared rules and links to guides under [`agents/docs/agent-guidelines/`](agents/docs/agent-guidelines/). Load each guide only when its task trigger applies.
+The [canonical agent instructions](agents/AGENTS.md) hold shared rules and the full index of [task guides](agents/guidelines/).
 
 ### Harness setup
 
-For use outside this checkout, complete the setup below and configure your harness to load `~/.config/agents/AGENTS.md`.
+Complete the setup below and symlink each harness's global instruction file directly to `~/.config/agents/AGENTS.md`:
 
-If the harness requires an adapter, point it to that canonical file rather than duplicating its contents. Check the harness documentation for its current adapter location, import syntax, and format.
+```sh
+ln -sf ~/.config/agents/AGENTS.md ~/.claude/CLAUDE.md
+ln -sf ~/.config/agents/AGENTS.md ~/.codex/AGENTS.md
+ln -sf ~/.config/agents/AGENTS.md ~/.gemini/GEMINI.md
+```
+
+For other harnesses, point their global instruction file to `~/.config/agents/AGENTS.md` using a symlink or their documented import syntax.
 
 ### Native subagents
 
-Symlink the individual agent files into the harness's user directory. Keep any existing agents in place and check for filename and agent-name collisions before linking.
+The [portable role briefs](agents/subagents/) define the prompts. Render them with each harness’s YAML settings into native files; the harnesses do not read the source YAML directly.
 
-| Harness | Repo source | User directory |
+| Harness | Settings | Native user directory |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/sub-agents) | [`claude/agents/`](claude/agents/) (`.md`) | `~/.claude/agents/` |
-| [Codex](https://developers.openai.com/codex/concepts/multi-agents) | [`codex/agents/`](codex/agents/) (`.toml`) | `~/.codex/agents/`, or `$CODEX_HOME/agents/` if set |
+| [Claude Code](https://code.claude.com/docs/en/sub-agents) | [`agents/claude/subagents.yml`](agents/claude/subagents.yml) | `~/.claude/agents/` (`.md`) |
+| [Codex](https://developers.openai.com/codex/concepts/multi-agents) | [`agents/codex/subagents.yml`](agents/codex/subagents.yml) | `~/.codex/agents/`, or `$CODEX_HOME/agents/` if set (`.toml`) |
+| [Antigravity](https://antigravity.google/docs/subagents) | [`agents/antigravity/subagents.yml`](agents/antigravity/subagents.yml) | `~/.gemini/config/agents/` (`.md`) |
 
-Each harness discovers the files in its agent directory; no per-agent global config entry is needed. After linking, start a fresh session and ask it to use `reviewer`, `investigator`, or `design-analyst` by name. Codex model IDs need to be available in your client and account; adjust the `model` and `model_reasoning_effort` fields if needed.
+Each harness discovers the files in its agent directory; no per-agent global config entry is needed. After setup, start a fresh session and ask it to use `reviewer`, `investigator`, or `design-analyst` by name. Codex model IDs need to be available in your client and account. Set `model` and `effort` in the Codex YAML; the renderer writes `effort` as `model_reasoning_effort` in the TOML.
 
 Native definitions apply only when the launcher uses that harness's subagent system. A tool can use Codex as its backend but launch subagents itself; in that case, the Codex TOML does not control the role or model. Verify the registered role and, where reported, the effective model in the tool you actually use. A successful Codex CLI test does not verify another launcher.
 
-The native prompts are self-contained. When changing a role, update its [portable brief](agents/docs/agent-guidelines/subagents/) and both native prompts together. The roles are instructed to leave project files unchanged; this does not create a separate read-only sandbox.
+From the repo root, validate the sources and install missing roles for the harnesses you use (requires Python 3.11+ and Mike Farah’s `yq` v4):
 
-### Validate subagent definitions
+```sh
+python3 agents/scripts/render-subagents.py --check
+python3 agents/scripts/render-subagents.py --harness claude --install-missing
+python3 agents/scripts/render-subagents.py --harness codex --install-missing
+python3 agents/scripts/render-subagents.py --harness antigravity --install-missing
+```
 
-After changing a brief or definition, run `python3 scripts/validate-subagents.py` from the repo root. It requires Python 3.11+ (for `tomllib`) and Mike Farah's `yq` v4 (for YAML). It checks both formats against this repo's expected fields and flags missing roles or drift from the portable prompts. If you intentionally adopt a new vendor field, update the validator's field list along with the definition.
+`--install-missing` leaves existing role files and symlinks alone, including Antigravity’s `agents/<name>/agent.md` layout. For Codex and Antigravity, it also skips names already declared in files under their native user directories. If an old symlink points to a removed path, move it aside before retrying. To update a role, use `--harness <harness> --role <role>` to render it to stdout, then compare and replace the installed file after backing it up. Start a fresh session to verify the native roles.
 
-After upgrading Claude Code or Codex, start a fresh session in that harness and launch each named role for a small read-only task. Confirm that the role is discoverable and check its actual model if the harness reports it. The static check cannot verify vendor discovery, model access, or runtime behavior.
+Without `--harness`, `--install-missing` still targets Claude. Run the install command explicitly for each harness you use before launching those clients.
+
+Claude’s `default` effort is omitted so Claude supplies its default. Codex does not get a native tool allowlist from this renderer. Antigravity uses model tiers (`inherit`, `flash`, `pro`) rather than effort settings, and its definitions are subagent-only. The role prompts do not create a separate read-only sandbox.
+
+### Claude status line
+
+To use the tracked [status-line script](agents/claude/statusline-command.sh) instead of an older local copy, point `statusLine.command` in `~/.claude/settings.json` to `bash ~/.config/agents/claude/statusline-command.sh`. The script uses the moved ledger under `~/.config/agents/claude/scripts/`; update any `CLAUDE_LEDGER_SCRIPT` override that still points at the old location.
+
+The [desktop status plugin](agents/claude/mods/desktop-status/) is separate from the shell status line. If your Claude settings load it from `~/.claude/mods/desktop-status`, point that symlink to `~/dev/dotfiles/agents/claude/mods/desktop-status` (adjust for your checkout path).
 
 ## Live paths
 
 - `~/.config/agents` -> `~/dev/dotfiles/agents`
 - `~/.config/nvim` -> `~/dev/dotfiles/nvim`
-- `~/.zshrc` -> `~/dev/dotfiles/zshrc/.zshrc`
+- `~/.zshrc` sources `~/dev/dotfiles/zsh/.zshrc` on this machine. On a new machine, you can symlink it instead.
 
 ## Prerequisites on a new machine
 
@@ -46,6 +66,8 @@ Install at least:
 - `git`
 - `zsh`
 - `nvim`
+
+Before loading the tracked Zsh config, also set up Oh My Zsh (`~/.oh-my-zsh`), Rust/Cargo (`~/.cargo/env`), Atuin (`~/.atuin/bin/env` and `atuin`), and `zoxide`. The shell config loads these at startup.
 
 For better command-line, agent, and Neovim workflows, also install:
 
@@ -81,7 +103,7 @@ Create the symlinks:
 mkdir -p ~/.config
 ln -s ~/dev/dotfiles/agents ~/.config/agents
 ln -s ~/dev/dotfiles/nvim ~/.config/nvim
-ln -s ~/dev/dotfiles/zshrc/.zshrc ~/.zshrc
+ln -s ~/dev/dotfiles/zsh/.zshrc ~/.zshrc
 ```
 
 Reload zsh:

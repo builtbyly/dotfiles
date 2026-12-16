@@ -1,0 +1,25 @@
+investigator:
+  model: gpt-6-luna
+  effort: low
+  tools:
+    - read
+    - grep
+    - glob
+    - bash
+
+reviewer:
+  model: gpt-6.2-sol
+  effort: medium
+  tools:
+    - read
+    - grep
+    - glob
+    - bash
+
+design-analyst:
+  model: gpt-6.3-Astra
+  effort: high
+  tools:
+    - read
+    - grep
+    - glob

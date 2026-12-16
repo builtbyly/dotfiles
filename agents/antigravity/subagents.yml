@@ -1,0 +1,19 @@
+investigator:
+  model: flash
+  tools:
+    - read_file
+    - run_command
+    - send_message
+
+reviewer:
+  model: pro
+  tools:
+    - read_file
+    - run_command
+    - send_message
+
+design-analyst:
+  model: pro
+  tools:
+    - read_file
+    - send_message

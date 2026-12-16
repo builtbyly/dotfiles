@@ -1,0 +1,25 @@
+investigator:
+  model: haiku
+  effort: default
+  tools:
+    - read
+    - grep
+    - glob
+    - bash
+
+reviewer:
+  model: sonnet
+  effort: default
+  tools:
+    - read
+    - grep
+    - glob
+    - bash
+
+design-analyst:
+  model: opus
+  effort: high
+  tools:
+    - read
+    - grep
+    - glob
