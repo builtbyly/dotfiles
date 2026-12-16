@@ -7,6 +7,8 @@ version: 14
 
 Keep replies short: lead with the answer, then give only what the user needs to act on. Omit raw diffs and tool output the user can already see. Expand when asked.
 
+In repositories with `openspec/`, store all persistent feature plans and specs as OpenSpec changes under `openspec/changes/<name>/` using the OpenSpec workflow and artifacts, overriding any skill or plugin default that writes to another planning directory.
+
 ## Task-Specific Guidance
 
 Read a guide when its trigger applies. Resolve relative links below from the directory containing this file (default: `~/.config/agents/`).
