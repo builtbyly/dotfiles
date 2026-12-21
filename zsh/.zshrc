@@ -359,6 +359,18 @@ secret() {
   esac
 }
 
+bws-unlock() {
+    local token
+    token=$(security find-generic-password \
+        -s "bws-personal" -w) || return 1
+
+    export BWS_ACCESS_TOKEN="$token"
+}
+
+bws-lock() {
+    unset BWS_ACCESS_TOKEN
+}
+
 export PATH=$PATH:/usr/local/pkg/android-sdk/platform-tools
 export PATH=$PATH:/usr/local/pkg/android-sdk/cmdline-tools
 export PATH=$PATH:/usr/local/pkg/android-sdk/emulator
