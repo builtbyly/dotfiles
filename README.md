@@ -6,6 +6,19 @@ This repository tracks my local configuration, reusable coding-agent instruction
 
 The [canonical agent instructions](agents/AGENTS.md) hold shared rules and the full index of [task guides](agents/guidelines/).
 
+### How the workflow fits together
+
+The `agents/` setup treats AI coding as a lightweight software factory built around human review:
+
+    orchestrator -> atomic worktrees -> verification oracle -> review inbox
+
+1. **Plan in reviewable chunks ([session and planning](agents/guidelines/session-and-planning.md)):** Break work into small, independently reviewable increments rather than large diffs. Default to sequential work in the main session; split into numbered parallel tasks (`T1`, `T2`, ...) only when chunks are independent.
+2. **Isolate work, leave changes unstaged ([git workflow](agents/guidelines/git-workflow.md)):** Parallel workers run in separate worktrees and never commit or push on their own. Each worker writes a short handoff summary (what changed, checks run, open risks) instead of dumping raw logs.
+3. **Match verification depth to risk ([changes and review](agents/guidelines/changes-and-review.md)):** Skip polish on throwaway prototypes, use differential checks against reference implementations for bindings or ports, and run full verification plus net-less-code simplification on core code.
+4. **Review as an inbox ([subagents](agents/guidelines/subagents.md)):** Review worker handoffs and diffs, approve or queue follow-up tasks, run a fresh read-only `reviewer` pass on core changes, then commit incrementally.
+
+**Role and model split:** Start the main session on a mid-tier model for everyday coding (or a frontier model when planning large multi-chunk work). The three custom roles (`investigator`, `reviewer`, `design-analyst`) are intentionally read-only so they scale context and judgment up or down without overlapping with write-capable workers.
+
 ### Harness setup
 
 Complete the setup below and symlink each harness's global instruction file directly to `~/.config/agents/AGENTS.md`:

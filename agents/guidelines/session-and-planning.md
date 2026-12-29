@@ -1,8 +1,16 @@
-# Context Management
+# Session and planning
 
-Use these rules when a task or planning phase finishes, when a session grows long, after known context compaction, or when conversation drift appears.
+Use these rules when presenting a task plan, finishing a task or planning phase, managing OpenSpec changes, or handling long sessions and compaction.
 
-## Session Scope
+## Planning
+
+- Include only execution steps, validation, assumptions that affect execution, and unresolved decisions; sentence fragments are acceptable.
+- Break work into small, independently human-reviewable chunks; prefer focused steps over large, multi-concern ones.
+- For multi-step plans that can run in parallel, number tasks (`T1`, `T2`, ...) and mark which ones can run concurrently in separate worktrees. Have each worker leave changes unstaged and write a short handoff summary (what changed, checks run, open risks) to a file for review.
+- For implementation handoffs, order steps by dependency, anchor them to verified files or symbols, and name runnable checks and their expected results. Call out compatibility risks and rollback steps when they affect execution.
+- End with `Unresolved questions:` when unresolved questions remain.
+
+## Session scope
 
 Keep one task per session.
 
@@ -12,7 +20,7 @@ Keep one task per session.
 
 A handoff records the current state, completed work, unresolved decisions, and the next step. If no dedicated handoff mechanism is available, give the summary in the conversation.
 
-## OpenSpec Handoff
+## OpenSpec handoff
 
 In repositories that use OpenSpec, keep proposed behavior in `openspec/changes/<name>/specs/` and accepted behavior in `openspec/specs/`. During planning, update the named change directory, not the baseline specs or production code. For proposal review, point the reviewer at the entire change directory, including any files Git has not tracked yet.
 
@@ -20,7 +28,7 @@ Once a substantial proposal is approved, record the decisions, tasks, and runnab
 
 Keep the change active through implementation and [independent review](subagents.md#independent-review). Once the implementation passes validation and is approved, sync the spec deltas into `openspec/specs/` if needed and archive the change under `openspec/changes/archive/`. Prefer doing this in the implementation PR after approval and before merge, unless the repository requires a separate follow-up.
 
-## Long Sessions and Compaction
+## Long sessions and compaction
 
 Recommend a fresh session with a handoff note when either of these happens first:
 
@@ -33,17 +41,4 @@ After the first known compaction, also tell the user:
 
 Do not infer context size or compaction when the harness does not expose that information.
 
-## Conversation Drift
-
-Treat these as signs of drift:
-
-- repeating decisions already made;
-- losing track of completed work;
-- contradicting earlier conclusions;
-- repeatedly requesting information already provided.
-
-If one of these signs causes an incorrect action, repeated question, or contradiction:
-
-1. Pause further changes.
-2. Summarize the current state, completed work, unresolved decisions, and next step.
-3. Recommend continuing in a fresh session.
+If drift causes an incorrect action, repeated question, or contradiction, pause further changes, summarize the current state, completed work, unresolved decisions, and next step, and recommend continuing in a fresh session.

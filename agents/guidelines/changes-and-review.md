@@ -1,12 +1,12 @@
 # Changes and review
 
-Use these rules when changing or reviewing code or configuration behavior, planning large generated changes, or organizing pull requests.
+Use these rules when changing, refactoring, or reviewing code or configuration behavior, planning large generated changes, or organizing pull requests.
 
 Do not describe AI-assisted code as approved or ready to merge until a human has reviewed it.
 
 ## Scope
 
-Before editing, identify what must change, what must stay untouched, and a runnable completion check when one exists. If the request leaves the outcome or scope unclear, ask one question before editing.
+If the request leaves the outcome or scope unclear, ask one question before editing.
 
 Implement only what was asked. Report extra abstractions, refactors, or features you notice as suggestions.
 
@@ -24,28 +24,38 @@ Apply these files when present:
 
 ## Review pass
 
-Verify the behavior the user asked for with the smallest relevant check. Once a behavior change passes that check, use [Refactoring](refactoring.md) to review the diff for cleanup introduced by the change.
+Match review depth to the type of work:
 
-Before declaring a change complete, use a review subagent when available if it changes observable behavior, a public interface, or persisted data, or if it spans components that must stay compatible. Check correctness, regressions, missing tests, and violations of applicable repository guidance. Apply the same criteria when reviewing someone else's code. See [Subagents](subagents.md) for model selection.
+- **Throwaway prototypes or POCs:** optimize for fast signal and skip the refactor and subagent review passes unless asked.
+- **Reference-verified code** (bindings, ports, migrations): verify behavior differentially against the reference implementation or specification.
+- **Core production code:** run the full verification, refactor, and independent review passes.
+
+Verify the behavior the user asked for with the smallest relevant check. Do not run performance benchmarks concurrently with other heavy agents or builds on the same machine. Once a behavior change passes that check, run the refactoring pass below.
+
+Before declaring a change complete, use a review subagent when available if it changes observable behavior, a public interface, or persisted data, or if it spans components that must stay compatible. See [Subagents](subagents.md) for dispatch and model selection.
 
 In the final reply, name the checks actually run and their results in one line. Call out any material gaps or failures. If no check ran, say why.
 
-## Prevent recurring mistakes
+## Refactoring pass
 
-Before turning a correction into a standing rule, name the failure it prevents and where it applies. Keep one-off exceptions local; enforce recurring, mechanically detectable failures at the narrowest boundary that catches them.
+Run this checklist for a requested refactor or automatically after a non-prototype behavior change passes focused validation. When running after a behavior change, fix only issues introduced by the current diff and report unrelated cleanup separately. Prefer simplifications that result in net less code.
 
-When a mistake is likely to recur, prefer the smallest effective prevention. First consider a safer API, a clearer module boundary, or a focused check. Use written guidance for decisions that require judgment.
+Review the diff for:
 
-When an operation is easy to misuse but still needed, give callers a safe default and confine the operation to a narrow interface. If you restrict direct use, name the supported alternative and where exceptions belong.
+- duplicated logic introduced by the change;
+- abstractions or small one-time helpers that have only one use and do not hide meaningful complexity;
+- overdefensive validations already asserted upstream or resulting in acceptable downstream errors;
+- redundant or low-value tests;
+- unnecessary branches, state, conversions, or configuration.
 
-When adding a guardrail, tell the agent what to do instead. Look for existing examples of the pattern it prevents. Fix examples within the requested scope and report the rest separately.
+There may be no worthwhile simplifications. If so, say so instead of making lateral edits.
 
 ## Large generated changes
 
 If a proposed change would add more than approximately 500 substantial non-whitespace lines of generated code, encourage the human to seek design review through an issue before implementation.
 
-## Pull-Request Organization
+## Pull-request organization
 
 Separate independently reviewable preparatory work from the main change.
 
-When dependent changes could be reviewed as separate pull requests, read [Stacked pull requests](stacked-pull-requests.md) before proposing a pull-request structure.
+When dependent changes could be reviewed as separate pull requests, read [Stacked pull requests](git-workflow.md#stacked-pull-requests) before proposing a pull-request structure.
