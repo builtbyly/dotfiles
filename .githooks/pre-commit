@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+python3 agents/scripts/render-subagents.py --check >/dev/null
+git config --file git/config --list >/dev/null
+ssh -G -F ssh/config github-personal >/dev/null

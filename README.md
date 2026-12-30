@@ -69,7 +69,10 @@ The [desktop status plugin](agents/claude/mods/desktop-status/) is separate from
 ## Live paths
 
 - `~/.config/agents` -> `~/dev/dotfiles/agents`
+- `~/.config/git/config` -> `~/dev/dotfiles/git/config` (optional machine-local overrides in `~/.config/git/local.gitconfig`)
+- `~/.config/git/ignore` -> `~/dev/dotfiles/git/ignore`
 - `~/.config/nvim` -> `~/dev/dotfiles/nvim`
+- `~/.ssh/config` includes `~/dev/dotfiles/ssh/config`
 - `~/.zshrc` sources `~/dev/dotfiles/zsh/.zshrc` on this machine. On a new machine, you can symlink it instead.
 
 ## Prerequisites on a new machine
@@ -100,6 +103,7 @@ Clone the repo:
 ```sh
 mkdir -p ~/dev
 git clone https://github.com/builtbyly/dotfiles ~/dev/dotfiles
+git -C ~/dev/dotfiles config core.hooksPath .githooks
 ```
 
 Back up any existing config you want to keep:
@@ -113,10 +117,35 @@ mv ~/.zshrc ~/.zshrc.backup
 Create the symlinks:
 
 ```sh
-mkdir -p ~/.config
+mkdir -p ~/.config/git
 ln -s ~/dev/dotfiles/agents ~/.config/agents
+ln -s ~/dev/dotfiles/git/config ~/.config/git/config
+ln -s ~/dev/dotfiles/git/ignore ~/.config/git/ignore
 ln -s ~/dev/dotfiles/nvim ~/.config/nvim
 ln -s ~/dev/dotfiles/zsh/.zshrc ~/.zshrc
+```
+
+Include the personal SSH host alias in `~/.ssh/config`:
+
+```sshconfig
+Include ~/dev/dotfiles/ssh/config
+```
+
+Add your signing key(s) to `~/.ssh/allowed_signers` (`<email> <key-type> <public-key>`) for local signature verification:
+
+```sh
+awk '{print "marko.lainovic@gmail.com", $1, $2}' ~/.ssh/id_ed25519_personal.pub >> ~/.ssh/allowed_signers
+```
+
+See the header comments in [`git/config`](git/config) and [`ssh/config`](ssh/config) for local SSH key and tool preconditions.
+
+Verify Git and SSH config resolution, auth, and commit signing (run the Git checks in a personal repo and any repo matched by `~/.config/git/local.gitconfig`):
+
+```sh
+git config --show-origin --get-regexp '^(user\.|gpg\.|commit\.gpgsign)'
+git log -1 --show-signature
+ssh -G github-personal | grep -E '^(hostname|user|identityfile|identitiesonly) '
+ssh -T git@github-personal
 ```
 
 Reload zsh:

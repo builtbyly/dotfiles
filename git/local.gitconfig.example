@@ -1,0 +1,12 @@
+# Example of routing rules
+#
+# Preconditions:
+# - work config exists: ~/.config/git/work.gitconfig
+[includeIf "hasconfig:remote.*.url:https://github.com/workorg/**"]
+        path = ~/.config/git/work.gitconfig
+[includeIf "hasconfig:remote.*.url:git@github.com:work-org/**"]
+        path = ~/.config/git/work.gitconfig
+[includeIf "hasconfig:remote.*.url:https://github.com/markolainovic-workorg/**"]
+        path = ~/.config/git/work.gitconfig
+[includeIf "hasconfig:remote.*.url:git@github.com:markolainovic-workorg/**"]
+        path = ~/.config/git/work.gitconfig

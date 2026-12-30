@@ -1,0 +1,65 @@
+# Global Git config
+#
+# Defaults to personal identity and SSH commit signing.
+# Machine-local can override it (e.g. work identity)
+# via ~/.config/git/local.gitconfig routing rules.
+#
+# Preconditions:
+# - local key exists: ~/.ssh/id_ed25519_personal.pub
+#   - it's also uploaded to GitHub as a signing key
+# - local allowed signers list exists (for local signature verification): ~/.ssh/allowed_signers
+# - local ssh config includes github-personal alias: ~/.ssh/config includes ~/dev/dotfiles/ssh/config
+# - (optional) local git config exists: ~/.config/git/local.gitconfig
+# - CLI tools are installed:
+#   - gh
+#   - git-lfs
+#
+# `git config --file git/config --list ` passes
+# See README for more details
+
+[user]
+	name = Marko Lainovic
+	email = marko.lainovic@gmail.com
+	signingkey = ~/.ssh/id_ed25519_personal.pub
+
+[init]
+	defaultBranch = main
+
+[push]
+	useForceIfIncludes = true
+
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
+
+[commit]
+	gpgsign = true
+
+# Wires up Git LFS (Large File Storage),
+# so repos with binary assets that are tracked by LFS,
+# work automatically.
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+
+# Use the GitHub CLI (gh) for HTTPS auth (Apple Silicon Homebrew path; adjust on Intel/Linux).
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+# Use github-personal SSH host alias
+# by rewriting any builtbyly GitHub URL (SSH/HTTPS)
+[url "git@github-personal:builtbyly/"]
+	insteadOf = git@github.com:builtbyly/
+	insteadOf = https://github.com/builtbyly/
+
+[include]
+	path = ~/.config/git/local.gitconfig

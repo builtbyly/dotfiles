@@ -1,0 +1,14 @@
+# Personal SSH aliases
+#
+# Preconditions:
+# - local key exists: ~/.ssh/id_ed25519_personal
+#   - pub key uploaded to GitHub as an auth key
+#
+# `ssh -G -F ssh/config github-personal ` passes
+# See README for more details
+
+Host github-personal
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_personal
+  IdentitiesOnly yes
